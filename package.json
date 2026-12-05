@@ -1,0 +1,27 @@
+{
+  "name": "money-control",
+  "private": true,
+  "version": "0.1.0",
+  "description": "STPL ad funnel: a 4-tap check page between Meta ads and the partner journey, with the weekly learning loop.",
+  "type": "module",
+  "workspaces": ["packages/*", "apps/*", "tools"],
+  "scripts": {
+    "dev": "npm run dev -w apps/web",
+    "build": "npm run build -w apps/web && npm run build -w apps/worker",
+    "test": "vitest run",
+    "test:e2e": "npm run build -w apps/web && node apps/web/e2e/run.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "node --import tsx tools/lint.ts",
+    "demo": "node --import tsx tools/demo.ts",
+    "loop": "node --import tsx tools/loop.ts",
+    "synthetic": "node --import tsx tools/synthetic.ts"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "4.20251231.0",
+    "tsx": "4.19.2",
+    "typescript": "5.6.3",
+    "vite": "5.4.11",
+    "vitest": "2.1.8"
+  },
+  "engines": { "node": ">=22" }
+}

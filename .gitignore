@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+.env
+.env.*
+# real data never enters git: partner reports, click logs, spend exports
+data/
+reports/
+*.local.*
+coverage/
+ads/out/
