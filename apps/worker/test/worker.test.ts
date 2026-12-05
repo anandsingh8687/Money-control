@@ -306,8 +306,9 @@ describe("Conversions API", () => {
       expect((init as RequestInit).method).toBe("POST");
     }
     const bodies = metaBodies();
-    expect(bodies.map((b) => b.data[0].event_name)).toEqual(["PageView", "Lead", "PartnerHandoff"]);
-    expect(bodies.map((b) => b.data[0].event_id)).toEqual(["PageView.c1", "Result.c2", "OutboundClick.c3"]);
+    // the sends run in the background in parallel, so they may reach Meta in any order
+    expect(Object.fromEntries(bodies.map((b) => [b.data[0].event_id, b.data[0].event_name])))
+      .toEqual({ "PageView.c1": "PageView", "Result.c2": "Lead", "OutboundClick.c3": "PartnerHandoff" });
     expect(bodies.every((b) => b.test_event_code === "TEST123")).toBe(true);
     for (const b of bodies) {
       const text = JSON.stringify(b);

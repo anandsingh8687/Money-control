@@ -35,6 +35,10 @@ makes every following month better than the last.
 | D12 | **Brand is a placeholder: "Paisa Check"** | Owner to choose the final name and domain; it is one constant (`VITE_BRAND`). |
 | D13 | **Ten ads, one angle each**, Hindi-first, 9:16, CTA *Learn more*, naming `meta_stpl_{segment}_{angle}_{format}_v{n}` | Each angle is a real moment of need; the promise is the same everywhere: "know your right amount and EMI before you apply". |
 | D14 | **Recommendations**: pause at ₹1,500 spend with no offer; never judge under 300 clicks; scale +20% when ROAS ≥ 1.3× target; pause when ROAS < 0.5× target after 600 clicks | Written rules so the weekly decision is the same whoever makes it. `packages/core/src/recommend.ts`. |
+| D15 | **Ads are first person**: a character talks about their own moment, then the brand narrator says the one promise. The brand name is never spoken | Meta rejects ads that assert the viewer's personal finances ("you are in debt"); a character's own story does not. An unspoken brand means renaming it needs no new voice. |
+| D16 | **The ads' phone shows the real page**, captured by `ads/tools/shots.ts`, and every figure in an ad is computed or tested against `packages/core` | A mock-up drifts from the product and becomes a claim the page does not make. |
+| D17 | **Event ids never carry the sub_id**: random for page events, a hash of the sub_id for disbursals | Meta needs a de-duplication key, not our click id. |
+| D18 | **Loan amounts are single values** (₹30,000, ₹50,000, ₹1, 2, 5, 8 lakh), and `lakh()` rounds **down** | A range like "₹3–5 lakh" makes the EMI ambiguous; rounding up would overstate what the income carries. |
 
 ## 3. How it works
 
@@ -60,7 +64,8 @@ D1 (clicks, events, outcomes, spend, rules, reports, capi_queue)
   (`admin.html`). Plain TypeScript and CSS, built by Vite. Runs in demo mode when no API is configured.
 * **`apps/worker`**: Cloudflare Worker + D1: `/go`, `/api/event`, admin API, CAPI sender, weekly cron.
 * **`tools`**: CLI for the weekly loop on CSV files, the demo, synthetic data, the lint.
-* **`ads`**: the ten ads: briefs, scripts, copy, naming, previews.
+* **`ads`**: the ten ads. `ads.json` holds the words, the copy and the casting. `tools/` records the voices and music,
+  captures the page and renders; `scene/` draws a frame at any time *t*. Generated files go to `ads/out/` (git-ignored).
 
 ## 4. Glossary
 
@@ -84,9 +89,24 @@ agent; everything that needs an account, a signature or a decision is listed the
 
 ### 2026-12-06: first build (agent, overnight)
 
-* Built the monorepo from the spec: core logic with tests; check page and dashboard; Worker with D1, CAPI
-  and cron; CLI tools; CI, GitHub Pages demo and Cloudflare deploy workflows; the ten ads.
-* Renamed the earlier build brief to `docs/SPEC.md` (the owner asked for the work, not a prompt).
+* Built the monorepo from the spec:
+  * core logic with tests;
+  * the check page and the dashboard;
+  * the Worker with D1, CAPI and the cron (built by a sub-agent against `docs/API.md`, then reviewed);
+  * CLI tools;
+  * CI, the GitHub Pages demo and the Cloudflare deploy workflows;
+  * the ten ads.
+* Changes made while building, each recorded as a decision above:
+  * loan amounts became single values (D18);
+  * event ids stopped carrying the sub_id after the Worker review flagged it (D17);
+  * the ads became first-person stories (D15) with the real page on the phone (D16).
+* The claims lint now reads only what a customer sees: the page, its scripts and the ads' words. It skips
+  stylesheets ("100%" is a width there), the token-gated dashboard, and the guardrail notes in `ads.json`, which
+  name banned words on purpose. Devanagari forms of the banned claims were added, because the voice scripts are in
+  Devanagari.
+* Ads: 29 voice lines and four music beds through OpenRouter cost about US$0.11. Previews were rendered at 540×960.
+  The videos are not in git; re-render with `ads/tools/render.mjs`.
+* Renamed the earlier build brief to `docs/SPEC.md`, because the owner asked for the work, not a prompt.
 * Added this file and the rule that every session updates it, enforced by `npm run lint` in CI.
-* Pushed straight to `main` because the repository was empty; later work goes through pull requests.
-* Details of what is done and open: `docs/STATUS.md`.
+* Pushed straight to `main`, because the repository was empty. Later work goes through pull requests.
+* What is done and what is open: `docs/STATUS.md`.

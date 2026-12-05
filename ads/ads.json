@@ -1,0 +1,186 @@
+{
+  "about": "The ten STPL ads. One need each, one promise for all: know your right amount and EMI before you apply. Every line is spoken by a character in the first person or by the brand narrator, never addressed to the viewer's own finances (Meta's personal-attributes policy). 'say' is what the voice reads (Devanagari, loanwords in Devanagari so the voice pronounces them right); 'show' is the on-screen line (Roman Hinglish, as the check page is written). The brand name is never spoken, so renaming the brand changes only the end card. npm run lint checks every string here against the banned-claims list.",
+  "format": { "aspect": "9:16", "seconds": "15-17", "cta": "LEARN_MORE", "naming": "meta_stpl_{segment}_{angle}_{format}_v{n}" },
+  "voiceBase": "Natural everyday Hinglish as people in Indian cities really speak it, relaxed conversational pace, about 140 words a minute, small natural pauses at commas and dashes; never an announcer, never rushed. English words the Indian way; EMI as 'ee-em-eye'.",
+  "beds": {
+    "light": "Warm, light, optimistic background bed for a short Indian social video: plucked acoustic guitar, soft shaker and light tabla taps, a small sitar-like accent now and then, 100 BPM, major key, unobtrusive under a spoken voice. Instrumental, no vocals. Steady from start to end, soft resolving ending.",
+    "calm": "Calm and reassuring: gentle felt piano, soft warm strings and a light santoor shimmer, 78 BPM, hopeful, no drums, sits under a spoken voice. Instrumental, no vocals. Steady, soft resolving ending.",
+    "festive": "Bright and confident with a light Indian festive feel: soft dholak groove kept low, acoustic guitar strums, a short bansuri flute motif, 104 BPM, warm and positive, sits under speech. Instrumental, no vocals. Clean ending.",
+    "curious": "Playful and curious: pizzicato strings, marimba and soft finger snaps, a little clarinet answer, 96 BPM, clever and friendly, sits under a spoken voice. Instrumental, no vocals. Clean ending."
+  },
+  "narrator": {
+    "voice": "Kore",
+    "mood": "the brand's own voice: warm, settled, clear, a small smile; unhurried",
+    "say": "अप्लाई करने से पहले, अपना सही अमाउंट जानिए।",
+    "show": "Apply se pehle, apna sahi amount jaaniye."
+  },
+  "endCard": {
+    "brand": "Paisa Check",
+    "promise": "Apply se pehle, apna sahi amount jaaniye.",
+    "sub": "4 sawaal · sirf tap · koi naam ya number nahi",
+    "button": "Learn more",
+    "disclosure": "Hum lender nahi, marketing partner hain. Loan RBI-regulated lenders dete hain; faisla unka. Apply karne par credit check hota hai. Amount sirf andaaza."
+  },
+  "ads": [
+    {
+      "id": "a01", "name": "meta_stpl_sal_month_end_reel_v1", "angle": "month_end", "title": "Bees tareekh",
+      "segment": "sal", "profile": "1 · Young salaried, 23–32, metro or big city, ₹25–60k in hand",
+      "when": "18th–30th of every month, when the month-end gap bites.",
+      "guardrail": "No 'instant cash'. The promise is clarity, not speed. The balance figures are a story, not a claim.",
+      "voice": "Fenrir", "bed": "light", "scene": "A 27-year-old office worker in Pune, half-laughing at himself about the month-end, then practical.",
+      "visual": { "module": "calendar", "flow": "sal1L", "from": 32000, "to": 1240 },
+      "lines": [
+        { "say": "सैलरी एक तारीख़ को आती है…", "show": "Salary 1 tareekh ko aati hai…", "mood": "light, a knowing smile" },
+        { "say": "और बीस तारीख़ तक? ख़त्म।", "show": "…aur 20 tareekh tak? Khatam.", "mood": "a beat, then deadpan on 'khatam'" },
+        { "say": "इस बार लोन से पहले चेक किया — मेरी इनकम पे कितना अमाउंट और कितनी EMI ठीक बैठती है।", "show": "Is baar loan se pehle check kiya: kitna amount, kitni EMI theek baithti hai.", "mood": "practical, a little pleased with himself" }
+      ],
+      "primaryText": "1 tareekh ko salary, 20 tak khatam: yeh kahani bahut gharon ki hai. Loan lene se pehle 4 sawaal mein jaaniye ki income ke hisaab se kitna amount aur kitni EMI theek baithti hai. Sirf andaaza; faisla lender ka.",
+      "headline": "Pehle sahi amount jaaniye",
+      "description": "4 sawaal · sirf tap"
+    },
+    {
+      "id": "a02", "name": "meta_stpl_sal_card_due_reel_v1", "angle": "card_due", "title": "Card ka bill",
+      "segment": "sal", "profile": "1 · Young salaried",
+      "when": "Evenings, in the week after card statements usually land.",
+      "guardrail": "No interest-rate comparison and no rate promise for the loan. No claim that a loan is cheaper than a card.",
+      "voice": "Erinome", "bed": "light", "scene": "A 29-year-old woman in Bengaluru, wry about her own card habit, then decisive.",
+      "visual": { "module": "spiral", "flow": "sal1L", "bill": 48000 },
+      "lines": [
+        { "say": "हर महीने कार्ड का मिनिमम ड्यू भरती रही…", "show": "Har mahine card ka minimum due bharti rahi…", "mood": "wry, a little tired" },
+        { "say": "…और बिल वहीं का वहीं।", "show": "…aur bill wahin ka wahin.", "mood": "flat, half a laugh" },
+        { "say": "फिर सोचा, एक फ़िक्स्ड EMI, जो सैलरी पे भारी न पड़े। पहले चेक किया, कितनी बनेगी।", "show": "Ek fixed EMI, jo salary pe bhaari na pade. Pehle check kiya, kitni banegi.", "mood": "decisive, clear" }
+      ],
+      "primaryText": "Minimum due bharte raho, bill wahin ka wahin: card ka yeh chakkar jaana-pehchaana hai. Loan ka soch rahe hain? Pehle 4 sawaal mein dekhiye ki income par kitni EMI aaram se chalegi. Andaaza hai; faisla lender ka.",
+      "headline": "EMI pehle dekhiye, phir apply",
+      "description": "4 sawaal · sirf tap"
+    },
+    {
+      "id": "a03", "name": "meta_stpl_sal_school_fees_reel_v1", "angle": "school_fees", "title": "Fees ki last date",
+      "segment": "sal", "profile": "2 · Family salaried, 30–45, tier-2 city, ₹20–50k",
+      "when": "Two weeks before quarterly fee dates (January, April, July, October).",
+      "guardrail": "No child in distress. The parent is calm and in charge.",
+      "voice": "Sadaltager", "bed": "calm", "scene": "A 38-year-old father in Lucknow, steady and responsible, thinking it through out loud.",
+      "visual": { "module": "notice", "flow": "sal50k", "days": 7 },
+      "lines": [
+        { "say": "नोटिस आया — फ़ीस की लास्ट डेट अगले हफ़्ते।", "show": "Notice aaya: fees ki last date agle hafte.", "mood": "matter-of-fact, a touch of pressure" },
+        { "say": "जल्दी में बड़ा लोन ले लेता, तो EMI चुभती।", "show": "Jaldi mein bada loan le leta, to EMI chubhti.", "mood": "thoughtful" },
+        { "say": "पहले देखा — मेरी इनकम पे कितनी EMI आराम से चलेगी।", "show": "Pehle dekha: meri income pe kitni EMI aaram se chalegi.", "mood": "calm, settled" }
+      ],
+      "primaryText": "Fees ki last date paas ho to jaldi mein bada loan lena aasaan lagta hai, par EMI baad mein bharni hoti hai. Pehle 4 sawaal mein dekhiye ki income par kitni EMI aaram se chalegi. Sirf andaaza; faisla lender ka.",
+      "headline": "Jaldi mein bhi, sahi amount",
+      "description": "4 sawaal · sirf tap"
+    },
+    {
+      "id": "a04", "name": "meta_stpl_sal_wedding_reel_v1", "angle": "wedding", "title": "Shaadi ka mahina",
+      "segment": "sal", "profile": "1, 2 · Salaried",
+      "when": "Now to February: the wedding season.",
+      "guardrail": "Never 'guaranteed' or 'pre-approved'. Costs on screen are labelled as an example.",
+      "voice": "Aoede", "bed": "festive", "scene": "A 31-year-old woman in Jaipur, excited about her brother's wedding, then sensible about her share.",
+      "visual": { "module": "wedding", "flow": "sal2L", "items": [["Hall", 60000], ["Kapde", 35000], ["Shagun", 25000], ["Catering", 80000]] },
+      "lines": [
+        { "say": "भाई की शादी है… और मेरा हिस्सा भी।", "show": "Bhai ki shaadi hai… aur mera hissa bhi.", "mood": "happy, then a small 'hmm'" },
+        { "say": "हॉल, कपड़े, शगुन — सब जुड़ के बढ़ता गया।", "show": "Hall, kapde, shagun: sab jud ke badhta gaya.", "mood": "listing, amused disbelief" },
+        { "say": "लोन से पहले देखा, कितना लूँ कि EMI शादी के बाद भी आराम से चले।", "show": "Kitna loon ki EMI shaadi ke baad bhi aaram se chale?", "mood": "sensible, warm" }
+      ],
+      "primaryText": "Shaadi ka kharcha jud-jud ke badhta hai. Loan lene se pehle 4 sawaal mein dekhiye ki kitna amount lein ki EMI shaadi ke baad bhi aaram se chale. Sirf andaaza; faisla lender ka.",
+      "headline": "Shaadi ke baad bhi aaram",
+      "description": "4 sawaal · sirf tap"
+    },
+    {
+      "id": "a05", "name": "meta_stpl_sal_hospital_reel_v1", "angle": "hospital", "title": "Hospital ka deposit",
+      "segment": "sal", "profile": "2 · Family salaried",
+      "when": "Always on, at a low budget.",
+      "guardrail": "Respectful and calm. No fear, no sirens, no patient on screen.",
+      "voice": "Gacrux", "bed": "calm", "scene": "A 44-year-old woman in Indore, calm under pressure, telling how she stopped and thought before borrowing.",
+      "visual": { "module": "hospital", "flow": "sal1L", "token": 42 },
+      "lines": [
+        { "say": "हॉस्पिटल ने कहा, डिपॉज़िट अभी जमा कीजिए।", "show": "Hospital: \"Deposit abhi jama kijiye.\"", "mood": "quiet, steady" },
+        { "say": "घबराहट में कोई भी अमाउंट ले लेती… पर EMI तो बाद में भरनी थी।", "show": "Ghabrahat mein koi bhi amount le leti. Par EMI baad mein bharni thi.", "mood": "reflective" },
+        { "say": "एक पल रुक के देखा — कितना लोन, कितनी EMI सही है।", "show": "Ek pal ruk ke dekha: kitna loan, kitni EMI sahi hai.", "mood": "calm, reassuring" }
+      ],
+      "primaryText": "Mushkil waqt mein jaldbaazi mein liya loan baad mein bhaari padta hai. Ek pal rukiye: 4 sawaal mein dekhiye ki income par kitna amount aur kitni EMI sahi hai. Sirf andaaza; faisla lender ka.",
+      "headline": "Ek pal rukiye, sahi amount dekhiye",
+      "description": "4 sawaal · sirf tap"
+    },
+    {
+      "id": "a06", "name": "meta_stpl_biz_season_stock_reel_v1", "angle": "season_stock", "title": "Season ka maal",
+      "segment": "biz", "profile": "3 · Shop owner with GST, 28–50, ₹1.5–5 lakh a month into the bank",
+      "when": "Six weeks before Diwali, the wedding season and Holi.",
+      "guardrail": "Business-income wording only. No turnover or profit promises.",
+      "voice": "Algieba", "bed": "festive", "scene": "A 40-year-old garment shop owner in Surat, energetic, planning the season.",
+      "visual": { "module": "shelves", "flow": "biz2L" },
+      "lines": [
+        { "say": "सीज़न आने वाला है, और गोदाम आधा ख़ाली।", "show": "Season aane wala hai, godown aadha khaali.", "mood": "energetic, a little restless" },
+        { "say": "माल भरना है… पर कितना लोन उठाऊँ?", "show": "Maal bharna hai. Par kitna loan uthaoon?", "mood": "thinking it over" },
+        { "say": "अकाउंट में महीने का जितना आता है, उसी से देखा — कितनी EMI ठीक रहेगी।", "show": "Account mein jitna aata hai, usi se dekha: kitni EMI theek rahegi.", "mood": "confident, practical" }
+      ],
+      "primaryText": "Season se pehle maal bharna hai? Business account mein har mahine jitna aata hai, usi ke hisaab se 4 sawaal mein dekhiye ki kitna loan aur kitni EMI theek rahegi. Sirf andaaza; faisla lender ka.",
+      "headline": "Season se pehle, sahi amount",
+      "description": "Business ke liye · 4 sawaal"
+    },
+    {
+      "id": "a07", "name": "meta_stpl_all_emi_calc_reel_v1", "angle": "emi_calc", "title": "₹1 lakh = ?",
+      "segment": "all", "profile": "All profiles; the workhorse",
+      "when": "Always on.",
+      "guardrail": "The assumed rate and tenure are on screen ('24% saalana maan ke', 'udaharan'). The figures match packages/core money.emi exactly.",
+      "voice": "Charon", "bed": "curious", "scene": "A friendly explainer working a sum out on a calculator, curious and clear.",
+      "visual": { "module": "calculator", "flow": "sal1L", "principal": 100000, "rate": 0.24, "rows": [[12, 9456], [24, 5287]] },
+      "lines": [
+        { "say": "एक लाख का लोन… EMI कितनी?", "show": "₹1 lakh ka loan. EMI kitni?", "mood": "curious, a quizmaster's lift" },
+        { "say": "बारह महीने में करीब साढ़े नौ हज़ार; चौबीस में करीब सवा पाँच हज़ार — चौबीस परसेंट सालाना मान के।", "show": "12 mahine: ~₹9,456 · 24 mahine: ~₹5,287 (24% saalana maan ke)", "mood": "clear, steady, numbers spoken carefully" },
+        { "say": "अपनी इनकम के हिसाब से देखिए, कितना ठीक बैठता है।", "show": "Apni income ke hisaab se dekhiye, kitna theek baithta hai.", "mood": "friendly, inviting" }
+      ],
+      "primaryText": "₹1 lakh ki EMI kitni? Udaharan: 24% saalana maan ke, 12 mahine mein lagbhag ₹9,456 aur 24 mahine mein lagbhag ₹5,287. Apni income ke hisaab se sahi amount 4 sawaal mein jaaniye. Asli rate aur sharten lender tay karta hai.",
+      "headline": "₹1 lakh ki EMI kitni?",
+      "description": "Udaharan · 24% saalana"
+    },
+    {
+      "id": "a08", "name": "meta_stpl_biz_bank_no_reel_v1", "angle": "bank_no", "title": "Ek ne mana kiya",
+      "segment": "biz", "profile": "1, 3 · Salaried and shop owners",
+      "when": "Always on.",
+      "guardrail": "No promise that the next application is approved. No lender or bank counts unless the partner confirms them in writing.",
+      "voice": "Zubenelgenubi", "bed": "calm", "scene": "A 35-year-old hardware shop owner in Nagpur, honest about a past rejection, now wiser.",
+      "visual": { "module": "doorway", "flow": "biz5L" },
+      "lines": [
+        { "say": "एक बैंक ने मना कर दिया था।", "show": "Ek bank ne mana kar diya tha.", "mood": "plain, no self-pity" },
+        { "say": "बाद में समझ आया — मैंने इनकम से बड़ा अमाउंट माँगा था।", "show": "Baad mein samjha: maine income se bada amount maanga tha.", "mood": "a small realisation" },
+        { "say": "इस बार पहले चेक किया, फिर सही अमाउंट के लिए अप्लाई किया।", "show": "Is baar pehle check kiya. Phir sahi amount ke liye apply kiya.", "mood": "steady, sure" }
+      ],
+      "primaryText": "Mana hone ki ek badi wajah: income se bada amount maangna. Is baar pehle 4 sawaal mein dekhiye ki income par kitna amount theek baithta hai, phir apply kijiye. Sirf andaaza; faisla lender ka.",
+      "headline": "Pehle check, phir apply",
+      "description": "4 sawaal · sirf tap"
+    },
+    {
+      "id": "a09", "name": "meta_stpl_biz_agent_fee_reel_v1", "angle": "agent_fee", "title": "Agent ka commission",
+      "segment": "biz", "profile": "3, 4 · Shop owners and professionals, tier-2 and tier-3 cities",
+      "when": "Always on in tier-2 and tier-3 cities.",
+      "guardrail": "No claim about anyone's fees or charges, ours or a lender's. Only: check yourself, apply yourself.",
+      "voice": "Algenib", "bed": "curious", "phoneFrom": 1, "scene": "A 48-year-old kirana owner in Kanpur, amused and shrewd, telling a friend.",
+      "visual": { "module": "slip", "flow": "biz2L" },
+      "lines": [
+        { "say": "एजेंट बोला, लोन करवा दूँगा… बस थोड़ा कमीशन।", "show": "Agent: \"Loan karwa dunga… bas thoda commission.\"", "mood": "amused, imitating the agent a little" },
+        { "say": "मैंने पहले ख़ुद चेक किया — कितना लोन, कितनी EMI।", "show": "Maine pehle khud check kiya: kitna loan, kitni EMI.", "mood": "shrewd" },
+        { "say": "फिर सीधे अप्लाई किया। ख़ुद।", "show": "Phir seedha apply kiya. Khud.", "mood": "satisfied, a small grin" }
+      ],
+      "primaryText": "Loan ke liye kisi beech wale ki zaroorat nahi. 4 sawaal mein khud dekhiye ki income par kitna loan aur kitni EMI theek hai, phir seedha apply kijiye. Sirf andaaza; faisla lender ka.",
+      "headline": "Khud check, seedha apply",
+      "description": "4 sawaal · sirf tap"
+    },
+    {
+      "id": "a10", "name": "meta_stpl_all_ask_vs_get_reel_v1", "angle": "ask_vs_get", "title": "Sahi amount",
+      "segment": "all", "profile": "All; the quality anchor",
+      "when": "Always on.",
+      "guardrail": "This is the check page's own story. The figures are an example, labelled so.",
+      "voice": "Puck", "bed": "light", "scene": "A 30-year-old sales executive in Delhi, telling a friend what he learned, rueful then bright.",
+      "visual": { "module": "shrink", "flow": "sal5L", "ask": 500000, "got": 50000 },
+      "lines": [
+        { "say": "पाँच लाख माँगे थे… ऑफ़र आया पचास हज़ार का।", "show": "Maange ₹5 lakh… offer aaya ₹50,000 ka.", "mood": "rueful, a comic beat before 'pachaas hazaar'" },
+        { "say": "लेंडर इनकम देखता है, EMI देखता है।", "show": "Lender income dekhta hai, EMI dekhta hai.", "mood": "matter-of-fact" },
+        { "say": "अब पहले चेक करता हूँ — मेरी इनकम पे कितना बनता है।", "show": "Ab pehle check karta hoon: meri income pe kitna banta hai.", "mood": "bright, sorted" }
+      ],
+      "primaryText": "Maanga kuch, mila kuch aur? Lender income aur chal rahi EMI dekh kar amount tay karta hai. Apply se pehle 4 sawaal mein apna realistic range jaaniye. Sirf andaaza; faisla lender ka.",
+      "headline": "Maangne se pehle, sahi range",
+      "description": "4 sawaal · sirf tap"
+    }
+  ]
+}
