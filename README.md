@@ -11,8 +11,10 @@ Meta ad ──► /go (split, sub_id) ──► check page: 4 taps → right amo
                     └───────── weekly: join · scoreboard · re-fit · Meta conversions · ad advice ─────────┘
 ```
 
-* **Try it now** (no account needed): the demo on GitHub Pages. The check page is at the site root;
-  the dashboard, with synthetic data, is at `admin.html`. Nothing is sent anywhere in the demo.
+* **Try it now** (no account needed): the demo on GitHub Pages,
+  https://anandsingh8687.github.io/Money-control/. Pages must be switched on once first: Settings → Pages →
+  Source: *GitHub Actions*. The check page is at the site root, and the dashboard with synthetic data at
+  `admin.html`. Nothing is sent anywhere in the demo. Or run `npm run dev` locally.
 * **Run it for real** (free): one Cloudflare Worker serves the page, the API and a D1 database. See
   [docs/RUNBOOK.md](docs/RUNBOOK.md).
 
@@ -41,7 +43,7 @@ npm run demo         # a synthetic month through the weekly loop → reports/dem
 | `apps/web` | Check page, privacy, terms, partner stand-in, admin dashboard (Vite, plain TypeScript) |
 | `apps/worker` | Cloudflare Worker + D1: `/go`, `/api/event`, admin API, Meta Conversions API, weekly cron |
 | `tools` | CLI weekly loop on CSV files, demo, lint |
-| `ads` | The ten ads: briefs, scripts, copy, naming, previews |
+| `ads` | The ten ads: words, copy and casting in `ads.json`; voice, music, page-capture and render tools; see `ads/README.md` |
 | `docs` | Context, status, spec, API contract, runbook, Meta setup, partner integration, compliance |
 
 The repository is public: no customer data, partner data, partner link or key ever goes in it.

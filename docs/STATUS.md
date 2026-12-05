@@ -45,15 +45,16 @@ tests, three typechecks, the lint, and the browser walk-through.
 * **The ten ads** (`ads/`):
   * scripts and Meta copy (primary text, headline, description, ad names);
   * casting, voices, four music beds, and the real page captured for the phone beat;
-  * a renderer, and 540×960 previews of all ten.
+  * a renderer, 540×960 previews and 1080×1920 upload versions of all ten.
   * The lint and a test check every word and figure against the rules. See `ads/README.md`.
 * **Project memory:** `AGENTS.md`, `CLAUDE.md` and `docs/CONTEXT.md`, plus the lint rule that a code change updates
   CONTEXT.md.
 
 ## Open (an agent can do these)
 
-* **Ad finals at 1080×1920** (`node ads/tools/render.mjs --size 1080`). Render after the owner approves the voices
-  and the brand, so it is done once.
+* **Re-render the ad finals after any change** (`node ads/tools/render.mjs --size 1080`). Tonight's 1080×1920
+  versions carry the placeholder brand and the synthetic voices. If the owner changes either, re-render; it takes
+  about four minutes and costs nothing.
 * **A 4:5 cut of each ad for Feed**, if the owner wants Feed placements as well as Reels and Stories.
 * **A consent banner for the pixel**, once the owner decides (see below). The pixel loads in one place,
   `pixelInit` in `apps/web/src/pixel.ts`, so a banner only has to gate that call.

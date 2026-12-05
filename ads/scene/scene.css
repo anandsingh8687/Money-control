@@ -55,8 +55,8 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
 .end .brand { position: absolute; left: 0; right: 0; top: 330px; display: flex; justify-content: center; align-items: center; gap: 22px;
   font-size: 58px; font-weight: 800; letter-spacing: -.5px; }
 .end .mark { width: 76px; height: 76px; border-radius: 20px; background: #fff; display: grid; place-items: center; }
-.end .promise { position: absolute; left: 90px; right: 90px; top: 520px; font-size: 92px; line-height: 1.08; font-weight: 800; letter-spacing: -2px; text-align: center; }
-.end .sub { position: absolute; left: 90px; right: 90px; top: 830px; font-size: 40px; text-align: center; opacity: .92; font-weight: 550; }
+.end .promise { position: absolute; left: 90px; right: 90px; top: 510px; font-size: 86px; line-height: 1.06; font-weight: 800; letter-spacing: -2px; text-align: center; }
+.end .sub { position: absolute; left: 90px; right: 90px; top: 840px; font-size: 40px; text-align: center; opacity: .92; font-weight: 550; }
 .end .btn { position: absolute; left: 50%; top: 950px; transform: translateX(-50%); background: #fff; color: var(--accent);
   font-size: 46px; font-weight: 800; padding: 26px 64px; border-radius: 999px; white-space: nowrap; }
 .end .disc { position: absolute; left: 110px; right: 110px; top: 1110px; font-size: 29px; line-height: 1.4; text-align: center; opacity: .9; }

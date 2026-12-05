@@ -105,8 +105,8 @@ agent; everything that needs an account, a signature or a decision is listed the
   stylesheets ("100%" is a width there), the token-gated dashboard, and the guardrail notes in `ads.json`, which
   name banned words on purpose. Devanagari forms of the banned claims were added, because the voice scripts are in
   Devanagari.
-* Ads: 29 voice lines and four music beds through OpenRouter cost about US$0.11. Previews were rendered at 540×960.
-  The videos are not in git; re-render with `ads/tools/render.mjs`.
+* Ads: 29 voice lines and four music beds through OpenRouter cost about US$0.11. Rendered at 540×960 (previews)
+  and 1080×1920 (upload), and handed to the owner outside git. Re-render with `ads/tools/render.mjs`.
 * Renamed the earlier build brief to `docs/SPEC.md`, because the owner asked for the work, not a prompt.
 * Added this file and the rule that every session updates it, enforced by `npm run lint` in CI.
 * Pushed straight to `main`, because the repository was empty. Later work goes through pull requests.
