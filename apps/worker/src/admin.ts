@@ -1,12 +1,12 @@
 // The owner's API (docs/API.md, "Admin routes"): bearer ADMIN_TOKEN, compared in constant time. Every
 // response is no-store (http.ts). All arithmetic is core's; this file moves data between D1 and core.
 
-import { disbursedEventId, exportClicksCsv, importPartner, importSpend, type ImportResult, type Outcome, type RuleSet, type Stage } from "@pc/core";
+import { disbursedEventId, exportClicksCsv, importPartner, importSpend, type ImportResult, type Outcome, type RefitResult, type RuleSet, type Stage } from "@pc/core";
 import { push } from "./capi";
 import * as db from "./db";
 import { setting, type Call } from "./env";
 import { csv, fail, isObject, json, readJson } from "./http";
-import { dashboardData, proposeRefit } from "./loop";
+import { dashboardData, dashboardInputs, proposeRefit } from "./loop";
 import { adNames, planInput, ruleProblems } from "./validate";
 
 export async function admin(call: Call): Promise<Response> {
@@ -111,14 +111,29 @@ async function activate(call: Call): Promise<Response> {
 
 // ---------------------------------------------------------------- the loop
 
-async function runRefit({ env, now }: Call): Promise<Response> {
-  const proposal = await proposeRefit(env, now);
+// Both take the result from the dashboard page when it sends one (it runs core in the browser, which keeps the
+// Worker inside the free plan's CPU limit), and compute it here when the body is empty.
+
+async function runRefit({ request, env, now }: Call): Promise<Response> {
+  const body = await readJson(request, 1_000_000); // an empty body reads as undefined
+  let proposal: RefitResult;
+  if (isObject(body) && body.proposal !== undefined) {
+    const p = body.proposal;
+    if (!isObject(p) || typeof p.enough !== "boolean" || !Array.isArray(p.notes) || !Array.isArray(p.buckets)) return fail(400, "expected { proposal } as core's refit() returns it");
+    if (p.enough && ruleProblems(p.proposed).length) return json({ error: "the proposed rule set is not valid", errors: ruleProblems(p.proposed) }, 400);
+    proposal = p as unknown as RefitResult;
+  } else proposal = await proposeRefit(env, now);
   await db.storeReport(env.DB, now, null, proposal);
   return json(proposal);
 }
 
-async function report({ env, now }: Call): Promise<Response> {
-  const { report: markdown } = await dashboardData(env, now);
+async function report({ request, env, now }: Call): Promise<Response> {
+  const body = await readJson(request, 1_000_000); // an empty body reads as undefined
+  let markdown: string;
+  if (isObject(body) && body.markdown !== undefined) {
+    if (typeof body.markdown !== "string" || body.markdown.length > 200_000) return fail(400, "expected { markdown } as a string");
+    markdown = body.markdown;
+  } else markdown = (await dashboardData(env, now)).report;
   await db.storeReport(env.DB, now, markdown, null);
   return json({ markdown });
 }
@@ -148,6 +163,7 @@ async function exportCsv({ env }: Call): Promise<Response> {
 
 const ROUTES: Record<string, (call: Call) => Promise<Response>> = {
   "GET /api/admin/dashboard": async ({ env, now }) => json(await dashboardData(env, now)),
+  "GET /api/admin/inputs": async ({ env, now }) => json(await dashboardInputs(env, now)),
   "POST /api/admin/upload/partner": uploadPartner,
   "POST /api/admin/upload/spend": uploadSpend,
   "POST /api/admin/preview": preview,

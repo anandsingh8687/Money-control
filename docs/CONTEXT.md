@@ -39,6 +39,7 @@ makes every following month better than the last.
 | D16 | **The ads' phone shows the real page**, captured by `ads/tools/shots.ts`, and every figure in an ad is computed or tested against `packages/core` | A mock-up drifts from the product and becomes a claim the page does not make. |
 | D17 | **Event ids never carry the sub_id**: random for page events, a hash of the sub_id for disbursals | Meta needs a de-duplication key, not our click id. |
 | D18 | **Loan amounts are single values** (₹30,000, ₹50,000, ₹1, 2, 5, 8 lakh), and `lakh()` rounds **down** | A range like "₹3–5 lakh" makes the EMI ambiguous; rounding up would overstate what the income carries. |
+| D19 | **The dashboard's arithmetic runs in the browser**: the Worker serves raw inputs and stores what the page computes; the cron does retention and Meta sends first | Cloudflare's free plan gives a request 10 ms of CPU; core over 5,000 clicks takes about 0.3 s. The demo already ran core in the browser, so live mode now does the same. |
 
 ## 3. How it works
 
@@ -111,6 +112,8 @@ agent; everything that needs an account, a signature or a decision is listed the
 * Pushed straight to `main`, because the repository was empty. Later work goes through pull requests.
 * GitHub Pages could not be switched on from the session (repository settings are out of its reach). The Pages
   workflow now checks first and stops with a notice, instead of failing, until the owner turns it on.
+* The live dashboard now computes in the browser (D19). The Worker's own estimate was that core over all rows would
+  far exceed the free plan's CPU limit at launch volume.
 * A Worker test was intermittent, because parallel background sends to Meta arrive in any order. It now compares
   the sends by event id; it passed 25 runs in a row.
 * What is done and what is open: `docs/STATUS.md`.

@@ -70,16 +70,17 @@ Body (JSON, under 4 KB):
 | Route | Does |
 |---|---|
 | `GET /api/admin/dashboard` | `buildDashboard(...)` over everything in D1 (core `DashboardData`), plus `settings` = which of `PARTNER_URL`, `ADMIN_TOKEN`, `META_PIXEL_ID`, `META_CAPI_TOKEN` are configured. |
+| `GET /api/admin/inputs` | Everything `buildDashboard` needs (clicks, outcomes, spend, rules, plan, ad names, latest proposal, pending CAPI count, settings, rules history), read from D1 with no arithmetic. The dashboard page runs core on it in the browser, which keeps the Worker inside the free plan's 10 ms CPU limit at any volume. `GET /api/admin/dashboard` still returns the computed result, for scripts. |
 | `POST /api/admin/upload/partner` | Body: the partner's CSV (`text/csv`). `importPartner` → upsert `outcomes`, keeping the furthest stage per `sub_id`. A `sub_id` reaching `disbursed` for the first time enqueues a CAPI `Disbursed` (`event_id = disbursedEventId(sub_id)`: `Disbursed.` + 24 hex of a SHA-256 of the sub_id, stable across re-uploads and never the sub_id itself; value = payout). Returns `{ rows, skipped, columns, matched, unmatched, queued }`. Re-uploading the same file changes nothing. |
 | `POST /api/admin/upload/spend` | Body: the Meta Ads Manager CSV. `importSpend` → **replaces** the `spend` table (the owner uploads month-to-date each week). Returns `{ rows, skipped, columns }`. |
 | `POST /api/admin/preview` | Body `{ kind: "partner" | "spend", csv }` → the import result without writing anything. |
 | `GET /api/admin/rules` | `{ active: RuleSet, history: [{ version, createdAt, active, note }], proposal: RefitResult | null }` |
 | `POST /api/admin/rules` | Body `{ rules: RuleSet, note? }` → `validateRules` (errors → 400 with the list), store, activate. |
 | `POST /api/admin/rules/activate` | Body `{ version }` → activate a stored version (roll back). |
-| `POST /api/admin/refit` | Runs `refit` on all data; stores the proposal; returns it. |
+| `POST /api/admin/refit` | Body `{ proposal }`: stores a proposal the dashboard computed with core's `refit` (its rule set must validate). An empty body: runs `refit` on all data here. Either way it returns the stored proposal. |
 | `POST /api/admin/capi/push` | Sends pending `capi_queue` rows (batches of 500); returns `{ sent, failed, pending }`. |
 | `POST /api/admin/settings` | Body `{ plan?: PlanInput, adNames?: Record<string,string> }` → stored in `settings`. |
-| `POST /api/admin/report` | Builds the weekly report now and stores it; returns `{ markdown }`. |
+| `POST /api/admin/report` | Body `{ markdown }`: stores the report the dashboard built. An empty body: builds it here. Returns `{ markdown }`. |
 | `GET /api/admin/export.csv` | Clicks joined to outcomes: sub_id, date, arm, utm fields, answers, tier, flags, stage, amount, payout. **No IP, user agent, fbc or fbp.** |
 
 Admin responses carry `Cache-Control: no-store`. A wrong or missing token → 401 after a constant-time compare.

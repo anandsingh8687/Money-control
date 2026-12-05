@@ -4,7 +4,7 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
-  assess, buildDashboard, CLICK_COLUMNS, DEFAULT_PLAN, DEFAULT_RULES, exportClicksCsv, plan, synthetic,
+  assess, buildDashboard, CLICK_COLUMNS, DEFAULT_PLAN, DEFAULT_RULES, exportClicksCsv, plan, refit, synthetic,
   type Answers, type Click, type Outcome, type PlanInput, type RuleSet, type Spend,
   disbursedEventId,
 } from "@pc/core";
@@ -510,6 +510,9 @@ describe("admin API", () => {
     });
     expect(served).toEqual(JSON.parse(JSON.stringify(expected)));
     expect(served.totals.clicks).toBe(1500);
+    // the dashboard page fetches the inputs and runs core itself: the same numbers, with no arithmetic in the Worker
+    const inputs = await (await h.admin("/api/admin/inputs")).json();
+    expect(JSON.parse(JSON.stringify(buildDashboard(inputs)))).toEqual(served);
   });
 
   it("exports clicks with outcomes and without IP, user agent, fbc or fbp", async () => {
@@ -568,6 +571,25 @@ describe("admin API", () => {
     expect((await (await h.admin("/api/admin/rules")).json()).proposal).toEqual(res);
     const report = await (await h.adminPost("/api/admin/report", {})).json();
     expect(report.markdown).toMatch(/^# Weekly report/);
+    expect(h.rows("SELECT markdown IS NOT NULL AS md, refit IS NOT NULL AS rf FROM reports ORDER BY id")).toEqual([{ md: 0, rf: 1 }, { md: 1, rf: 0 }]);
+  });
+});
+
+describe("results computed by the dashboard page", () => {
+  it("stores a re-fit proposal and a report sent by the page, and refuses malformed ones", async () => {
+    const h = harness({ ADMIN_TOKEN: TOKEN });
+    const data = synthetic({ seed: 5, clicks: 3000 });
+    await seed(h, data);
+    const proposal = refit(data.clicks, data.outcomes, DEFAULT_RULES, { minN: 50, minD: 2 });
+    expect((await h.adminPost("/api/admin/refit", { proposal })).status).toBe(200);
+    expect((await (await h.admin("/api/admin/rules")).json()).proposal).toEqual(JSON.parse(JSON.stringify(proposal)));
+    expect((await h.adminPost("/api/admin/refit", { proposal: { enough: "yes" } })).status).toBe(400);
+    if (proposal.enough) {
+      const broken = { ...proposal, proposed: { ...proposal.proposed, amounts: [] } };
+      expect((await h.adminPost("/api/admin/refit", { proposal: broken })).status).toBe(400);
+    }
+    expect(await (await h.adminPost("/api/admin/report", { markdown: "# Weekly report\n\nfrom the page\n" })).json()).toEqual({ markdown: "# Weekly report\n\nfrom the page\n" });
+    expect((await h.adminPost("/api/admin/report", { markdown: 42 })).status).toBe(400);
     expect(h.rows("SELECT markdown IS NOT NULL AS md, refit IS NOT NULL AS rf FROM reports ORDER BY id")).toEqual([{ md: 0, rf: 1 }, { md: 1, rf: 0 }]);
   });
 });

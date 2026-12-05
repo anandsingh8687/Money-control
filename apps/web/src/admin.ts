@@ -7,7 +7,7 @@ import "./admin.css";
 import {
   buildDashboard, DEFAULT_PLAN, DEFAULT_RULES, importPartner, importSpend, inr, lakh, META_URL_PARAMS, plan as makePlan, refit,
   synthetic, syntheticPartnerCsv, syntheticSpendCsv, validateRules,
-  type DashboardData, type Metrics, type Outcome, type PlanInput, type RuleSet, type Spend, type Click, type RefitResult,
+  type DashboardData, type DashboardInput, type Metrics, type Outcome, type PlanInput, type RuleSet, type Spend, type Click, type RefitResult,
 } from "@pc/core";
 import { BRAND, esc, store } from "./api";
 import { barChart, wireCharts } from "./chart";
@@ -18,7 +18,7 @@ const TABS = ["Overview", "Ads", "Profiles", "Uploads", "Report", "Rules", "Sett
 type Tab = (typeof TABS)[number];
 
 interface DemoState { clicks: Click[]; outcomes: Outcome[]; spend: Spend[]; rules: RuleSet; plan: PlanInput; refit?: RefitResult; history: { version: string; createdAt: string; active: boolean }[] }
-const state: { mode: "demo" | "live" | "login"; tab: Tab; data?: DashboardData; demo?: DemoState; token?: string; message?: string; sort: { key: keyof Metrics | "name"; dir: 1 | -1 } } = {
+const state: { mode: "demo" | "live" | "login"; tab: Tab; data?: DashboardData; inputs?: DashboardInput; demo?: DemoState; token?: string; message?: string; sort: { key: keyof Metrics | "name"; dir: 1 | -1 } } = {
   mode: "login", tab: (location.hash.slice(1) as Tab) || "Overview", sort: { key: "revenue", dir: -1 },
 };
 if (!TABS.includes(state.tab)) state.tab = "Overview";
@@ -54,10 +54,22 @@ function recomputeDemo() {
   });
 }
 
+// Live mode fetches the raw inputs and runs core here, in the browser: the Worker only reads D1, which keeps it
+// inside Cloudflare's free-plan CPU limit however many clicks there are. A Worker without /inputs (an older
+// deploy) still serves the computed dashboard.
 async function loadLive() {
-  state.data = await api<DashboardData>("/api/admin/dashboard");
+  try {
+    state.inputs = await api<DashboardInput>("/api/admin/inputs");
+    state.data = buildDashboard({ ...state.inputs, generatedAt: new Date().toISOString() });
+  } catch (e) {
+    if (!/no such admin route/.test(String(e))) throw e;
+    state.inputs = undefined;
+    state.data = await api<DashboardData>("/api/admin/dashboard");
+  }
   state.mode = "live";
 }
+
+const postJson = (path: string, body: unknown) => api(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
 
 async function hasApi(): Promise<boolean> {
   try { const r = await fetch("/api/config"); return r.ok && (r.headers.get("content-type") ?? "").includes("json"); } catch { return false; }
@@ -285,10 +297,18 @@ root.addEventListener("click", async (e) => {
       case "logout": store.set("pc_admin", ""); state.token = undefined; state.mode = "login"; state.message = undefined; render(); return;
       case "refresh": await loadLive(); flash("Refreshed."); return;
       case "copy-report": await navigator.clipboard?.writeText(state.data!.report); flash("Report copied as markdown."); return;
-      case "rebuild-report": await api("/api/admin/report", { method: "POST" }); await loadLive(); flash("Report rebuilt and stored."); return;
+      case "rebuild-report":
+        await loadLive();
+        await (state.inputs ? postJson("/api/admin/report", { markdown: state.data!.report }) : api("/api/admin/report", { method: "POST" }));
+        flash("Report rebuilt and stored."); return;
       case "run-refit":
         if (state.mode === "demo") { const s = state.demo!; s.refit = refit(s.clicks, s.outcomes, s.rules); recomputeDemo(); flash("Re-fit run on the demo data."); }
-        else { await api("/api/admin/refit", { method: "POST" }); await loadLive(); flash("Re-fit stored as a proposal."); }
+        else {
+          await loadLive();
+          const i = state.inputs;
+          await (i ? postJson("/api/admin/refit", { proposal: refit(i.clicks, i.outcomes, i.rules, { today: new Date().toISOString().slice(0, 10) }) }) : api("/api/admin/refit", { method: "POST" }));
+          await loadLive(); flash("Re-fit stored as a proposal.");
+        }
         return;
       case "apply-refit": {
         const proposed = state.data!.refit!.proposed;

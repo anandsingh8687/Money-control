@@ -6,7 +6,7 @@ Last updated: 2026-12-06 (first build, finished).
 
 ## Closed
 
-Each item was built and then checked with the commands in AGENTS.md §5. All of them pass: 92 unit and integration
+Each item was built and then checked with the commands in AGENTS.md §5. All of them pass: 93 unit and integration
 tests, three typechecks, the lint, and the browser walk-through.
 
 * **Core logic** (`packages/core`):
@@ -25,7 +25,12 @@ tests, three typechecks, the lint, and the browser walk-through.
   * Routes: `/go` (split and sub_id), `/go/out`, `/api/config`, `/api/event`, and twelve admin routes.
   * Meta CAPI: a queue with retries and a 7-day expiry.
   * The Monday cron: report, re-fit, Disbursed events to Meta, and 90-day retention of IPs and user agents.
-  * 33 tests against a SQLite stand-in for D1.
+  * 34 tests against a SQLite stand-in for D1.
+* **The dashboard computes in the browser.** The Worker serves the raw inputs (`/api/admin/inputs`) and stores the
+  report and re-fit the page computes, so the free plan's 10 ms CPU limit holds at real volume.
+  * The weekly cron does the must-happen work first: retention and Meta's disbursals. Its report and re-fit may be
+    cut off on the free plan at volume. Nothing is lost, because the dashboard recomputes them, but
+    `AUTO_APPLY_WEIGHTS` then needs Workers Paid.
 * **Event ids carry no sub_id.** Page events use a random id. A disbursal's id is a hash of the sub_id, the same on
   every upload.
 * **CLI loop** (`npm run loop`, `npm run demo`): the weekly loop on CSV files, and a month of synthetic data run
@@ -52,10 +57,9 @@ tests, three typechecks, the lint, and the browser walk-through.
 * **A 4:5 cut of each ad for Feed**, if the owner wants Feed placements as well as Reels and Stories.
 * **A consent banner for the pixel**, once the owner decides (see below). The pixel loads in one place,
   `pixelInit` in `apps/web/src/pixel.ts`, so a banner only has to gate that call.
-* **Move the dashboard's arithmetic into the browser** if the Worker's free-plan CPU limit bites.
-  * The dashboard and the cron run core over all rows. At 5,000 clicks a month that is about 0.3 s of CPU; the free
-    plan allows 10 ms per request.
-  * Either take Workers Paid (US$5 a month), or have the admin API return rows and let the page compute.
+* **Paging for `/api/admin/inputs`**, if the dashboard starts failing to load once clicks run into the tens of
+  thousands. The Worker still reads and serialises every row: cheap, but not free. It has not been measured on
+  Cloudflare yet. The ₹50,000 budget is about 5,500 clicks a month.
 
 ## Needs the owner
 

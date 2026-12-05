@@ -10,6 +10,10 @@ import { dashboardData, proposeRefit } from "./loop";
 // SPEC §5: IP, user agent and Meta's cookie ids are kept for CAPI matching only, and for 90 days.
 const MATCH_KEY_RETENTION_MS = 90 * 24 * 3600e3;
 
+// The cheap, must-happen work comes first: forgetting old match keys and sending Meta its disbursals. The re-fit
+// and the report run over every row; on the free plan (10 ms of CPU) that can be cut off once there are a few
+// thousand clicks, which loses nothing the dashboard does not recompute in the browser when it is opened.
+// AUTO_APPLY_WEIGHTS needs this part to finish, so at volume it needs Workers Paid.
 export async function weekly(env: Env, now: number): Promise<void> {
   const purged = await db.purgeMatchKeys(env.DB, now - MATCH_KEY_RETENTION_MS);
   const capi = await push(env, now);
