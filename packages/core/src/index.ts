@@ -14,3 +14,5 @@ export * from "./plan";
 export * from "./report";
 export * from "./synthetic";
 export * from "./copy";
+export * from "./dashboard";
+export * from "./clicks-csv";

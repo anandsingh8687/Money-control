@@ -10,3 +10,4 @@ reports/
 *.local.*
 coverage/
 ads/out/
+apps/web/e2e/out/

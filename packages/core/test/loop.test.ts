@@ -162,3 +162,35 @@ describe("plan and report", () => {
     expect(md).not.toMatch(/NaN|undefined/);
   });
 });
+
+describe("dashboard", async () => {
+  const { buildDashboard, multiScoreboard } = await import("@pc/core");
+  it("builds every panel from one call, with no NaN", () => {
+    const d = synthetic({ seed: 5, clicks: 5000 });
+    const dash = buildDashboard({ clicks: d.clicks, outcomes: d.outcomes, spend: d.spend, rules: R, plan: plan(DEFAULT_PLAN, R), generatedAt: "2026-12-07T00:30:00Z" });
+    expect(dash.ads).toHaveLength(10);
+    expect(dash.ads[0].name).toMatch(/^meta_stpl_/);
+    expect(dash.totals.clicks).toBe(5000);
+    expect(dash.days.length).toBeGreaterThan(20);
+    expect(dash.tiers.map((t) => t.key)).toEqual(expect.arrayContaining(["A", "B", "C", "X", "direct"]));
+    expect(dash.buckets.find((b) => b.key === "track:on")!.clicks).toBeGreaterThan(0);
+    expect(JSON.stringify(dash)).not.toMatch(/NaN/);
+  });
+  it("a click counts once in each of its buckets", () => {
+    const rows = multiScoreboard([click("pc_1111111111"), click("pc_2222222222")], [], (c) => (c.subId.endsWith("1") ? ["x", "y"] : ["x"]));
+    expect(rows.map((r) => [r.key, r.clicks])).toEqual([["x", 2], ["y", 1]]);
+  });
+});
+
+describe("click export", async () => {
+  const { exportClicksCsv, importClicksCsv } = await import("@pc/core");
+  it("round-trips clicks and leaves out every match key", () => {
+    const d = synthetic({ seed: 9, clicks: 500 });
+    const csv = exportClicksCsv(d.clicks, d.outcomes);
+    const head = csv.split("\n")[0].split(",");
+    for (const k of ["ip", "ua", "fbc", "fbp", "user_agent"]) expect(head).not.toContain(k);
+    const back = importClicksCsv(csv);
+    expect(back).toHaveLength(500);
+    expect(back).toEqual(d.clicks);
+  });
+});

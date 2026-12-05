@@ -47,8 +47,8 @@ export const DEFAULT_RULES: RuleSet = {
     { value: 50000, label: "₹50,000", labelEn: "₹50,000" },
     { value: 100000, label: "₹1 lakh", labelEn: "₹1 lakh" },
     { value: 200000, label: "₹2 lakh", labelEn: "₹2 lakh" },
-    { value: 400000, label: "₹3–5 lakh", labelEn: "₹3–5 lakh" },
-    { value: 750000, label: "₹5–10 lakh", labelEn: "₹5–10 lakh" },
+    { value: 500000, label: "₹5 lakh", labelEn: "₹5 lakh" },
+    { value: 800000, label: "₹8 lakh", labelEn: "₹8 lakh" },
   ],
   incomeBands: [
     { label: "₹15,000 se kam", labelEn: "Under ₹15,000", value: 12000 },

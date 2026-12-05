@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the lint compares against the base commit
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint (secrets and personal data, banned claims, CONTEXT.md updated)
+        run: npm run lint
+        env:
+          LINT_BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Build site and Worker
+        run: npm run build
+
+      - name: Browser walk (check page, legal pages, dashboard)
+        run: |
+          npx playwright install --with-deps chromium
+          node --import tsx apps/web/e2e/run.ts
+
+      - name: Keep the screenshots when the walk fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-screenshots
+          path: apps/web/e2e/out/
+          retention-days: 7

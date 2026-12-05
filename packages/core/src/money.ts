@@ -28,11 +28,11 @@ export function inr(value: number): string {
   return `${sign}₹${rest ? rest.replace(/\B(?=(\d{2})+(?!\d))/g, ",") + "," : ""}${last}`;
 }
 
-/** ₹1.5 lakh / ₹50,000: lakh above a lakh, rupees below. */
+/** ₹1.5 lakh / ₹50,000: lakh above a lakh, rupees below. Truncated, never rounded up: ₹3,45,000 is "₹3.4 lakh". */
 export function lakh(value: number): string {
   if (value >= 100000) {
-    const l = value / 100000;
-    const txt = Number.isInteger(l) ? String(l) : l.toFixed(1).replace(/\.0$/, "");
+    const l = Math.floor(value / 10000) / 10;
+    const txt = Number.isInteger(l) ? String(l) : l.toFixed(1);
     return `₹${txt} lakh`;
   }
   return inr(value);

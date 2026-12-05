@@ -33,7 +33,7 @@ export function weeklyReport(x: ReportInput): string {
   L.push(`| ROAS | ${x.plan.targetRoas.toFixed(1)}× | ${p.roas.toFixed(2)}× |`);
   L.push(`| Cost per disbursal | ≤ ${money(x.plan.maxCostPerDisbursal)} | ${money(t.costPerDisbursal)} |`, "");
   L.push(p.spend > 0
-    ? `At this rate the full budget returns **${lakh(Math.round(p.projectedRevenue))}**, ${p.onTrack ? "on track for" : "short of"} the ${lakh(x.plan.revenueTarget)} target.`
+    ? `At this rate the full budget returns **${money(p.projectedRevenue)}**, ${p.onTrack ? "on track for" : "short of"} the ${lakh(x.plan.revenueTarget)} target.`
     : "No spend matched yet: upload the Meta export to see pace.", "");
   L.push("## Funnel", "");
   L.push(`${t.clicks} clicks (${t.direct} direct-link control) → ${t.completed} finished the check → ${t.qualified} qualified → ${t.handedOff} reached the partner → ${t.started} started → ${t.offers} offers → **${t.disbursals} disbursals** (${money(t.disbursedAmount)} disbursed, ${money(t.revenue)} earned).`, "");

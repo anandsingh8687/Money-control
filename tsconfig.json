@@ -1,19 +1,5 @@
 {
-  "compilerOptions": {
-    "target": "ES2022",
-    "module": "ESNext",
-    "moduleResolution": "Bundler",
-    "lib": ["ES2022", "DOM", "DOM.Iterable"],
-    "strict": true,
-    "noUncheckedIndexedAccess": false,
-    "esModuleInterop": true,
-    "skipLibCheck": true,
-    "resolveJsonModule": true,
-    "allowImportingTsExtensions": true,
-    "noEmit": true,
-    "types": ["@cloudflare/workers-types", "vite/client"],
-    "baseUrl": ".",
-    "paths": { "@pc/core": ["packages/core/src/index.ts"] }
-  },
-  "include": ["packages/*/src", "packages/*/test", "apps/web/src", "apps/worker/src", "apps/worker/test", "tools/*.ts"]
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": { "lib": ["ES2022", "DOM", "DOM.Iterable"], "types": ["vite/client"] },
+  "include": ["packages/*/src", "packages/*/test", "apps/web/src", "apps/web/vite.config.ts"]
 }

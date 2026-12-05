@@ -68,7 +68,7 @@ Hinglish copy (Roman script) with an English toggle. No typing anywhere.
 
 | Step | Question | Options |
 |---|---|---|
-| 1 | Kitna loan chahiye? | ₹30,000 · ₹50,000 · ₹1 lakh · ₹2 lakh · ₹3–5 lakh · ₹5–10 lakh |
+| 1 | Kitna loan chahiye? | ₹30,000 · ₹50,000 · ₹1 lakh · ₹2 lakh · ₹5 lakh · ₹8 lakh (single amounts, so the EMI shown is for exactly what was tapped) |
 | 2 | Aap kya karte hain? | Salaried (salary into bank) · Business with GST/ITR · Business without GST/ITR · Doctor/CA/professional · Not working |
 | 3 | Monthly income | Salaried/professional: in-hand bands. Business: monthly bank credits bands |
 | 4 | Late on any EMI/card in 12 months? + EMIs paid now | Never · 1–2 times · 3+ times · Never borrowed; EMI bands |

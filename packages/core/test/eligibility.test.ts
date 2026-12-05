@@ -22,6 +22,8 @@ describe("money", () => {
     expect(lakh(150000)).toBe("₹1.5 lakh");
     expect(lakh(100000)).toBe("₹1 lakh");
     expect(lakh(50000)).toBe("₹50,000");
+    expect(lakh(345000)).toBe("₹3.4 lakh"); // never rounds up into a promise
+    expect(lakh(199999)).toBe("₹1.9 lakh");
   });
 });
 
@@ -55,7 +57,7 @@ describe("affordability", () => {
     expect(assess({ ...base, incomeBand: 0, emiBand: 3 }).emiRoom).toBe(0);
   });
   it("an ask that does not fit gets a smaller starting amount", () => {
-    const s = assess({ ...base, amount: 750000 });
+    const s = assess({ ...base, amount: 800000 });
     expect(s.fits).toBe(false);
     expect(s.suggestion).toBe(345000);
   });
@@ -83,7 +85,7 @@ describe("scoring and tiers", () => {
   });
   it("B and C sit between", () => {
     // bizI 0 + late1 −1 + income 2 + EMI −1 + fits → B or C depending on fit
-    const c = assess({ amount: 750000, work: "bizI", incomeBand: 1, track: "late1", emiBand: 2 });
+    const c = assess({ amount: 800000, work: "bizI", incomeBand: 1, track: "late1", emiBand: 2 });
     expect(c.tier).toBe("C");
     const b = assess({ amount: 50000, work: "bizF", incomeBand: 3, track: "ntc", emiBand: 2 });
     expect(b.points).toBeGreaterThanOrEqual(R.tiers.B);
