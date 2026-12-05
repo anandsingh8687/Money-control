@@ -61,6 +61,10 @@ tests, three typechecks, the lint, and the browser walk-through.
 
 In the order they unblock things.
 
+0. **Turn on the demo site (one click):** Settings → Pages → Source: *GitHub Actions*, then Actions → *Demo site
+   (GitHub Pages)* → *Run workflow*. Until then the workflow stops with a notice. This session's GitHub access
+   cannot change repository settings. The demo is then at https://anandsingh8687.github.io/Money-control/, and the
+   dashboard on synthetic data at `…/admin.html`.
 1. **The partner:**
    * the link that carries a `sub_id` through to their report (confirm the parameter name);
    * the report's format, as a sample CSV with the column names;

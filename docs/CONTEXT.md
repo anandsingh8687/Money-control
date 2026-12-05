@@ -109,4 +109,8 @@ agent; everything that needs an account, a signature or a decision is listed the
 * Renamed the earlier build brief to `docs/SPEC.md`, because the owner asked for the work, not a prompt.
 * Added this file and the rule that every session updates it, enforced by `npm run lint` in CI.
 * Pushed straight to `main`, because the repository was empty. Later work goes through pull requests.
+* GitHub Pages could not be switched on from the session (repository settings are out of its reach). The Pages
+  workflow now checks first and stops with a notice, instead of failing, until the owner turns it on.
+* A Worker test was intermittent, because parallel background sends to Meta arrive in any order. It now compares
+  the sends by event id; it passed 25 runs in a row.
 * What is done and what is open: `docs/STATUS.md`.
