@@ -97,3 +97,15 @@ describe("csv", () => {
     expect(findColumn(["Sub ID", "x"], ["sub_id"])).toBe("sub id");
   });
 });
+
+describe("event ids", () => {
+  it("never carry the sub_id, and a disbursal's id is stable", async () => {
+    const { newEventId, disbursedEventId } = await import("../src/ids");
+    expect(newEventId("Result")).toMatch(/^Result\.[0-9a-z]{14}$/);
+    const a = await disbursedEventId("pc_aaaaaaaaaa");
+    expect(a).toMatch(/^Disbursed\.[0-9a-f]{24}$/);
+    expect(a).not.toContain("pc_");
+    expect(await disbursedEventId("pc_aaaaaaaaaa")).toBe(a);
+    expect(await disbursedEventId("pc_bbbbbbbbbb")).not.toBe(a);
+  });
+});

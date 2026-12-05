@@ -93,6 +93,8 @@ export const BANNED = [
   /guarantee/i, /pre-?approved/i, /instant/i, /\bturant\b/i, /no cibil/i, /cibil (pe|par) (asar|impact) nahi/i,
   /100%/, /\b\d+\s*(min|minute|minutes|mins)\b/i, /\b\d+\s*\+?\s*lenders?\b/i, /\b\d+\s*(bank|banks)\b/i,
   /paperless/i, /zero (fee|charges?)/i, /lowest (rate|interest)/i, /sabse sasta/i, /moneycontrol/i,
+  // the same claims as the voice reads them, in Devanagari
+  /तुरंत/, /गारंटी/, /प्री-?अप्रूव/, /पेपरलेस/, /मिनट/, /सबसे सस्ता/, /मनीकंट्रोल/,
 ];
 
 export function bannedIn(text: string): string[] {

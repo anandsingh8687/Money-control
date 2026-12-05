@@ -70,7 +70,7 @@ Body (JSON, under 4 KB):
 | Route | Does |
 |---|---|
 | `GET /api/admin/dashboard` | `buildDashboard(...)` over everything in D1 (core `DashboardData`), plus `settings` = which of `PARTNER_URL`, `ADMIN_TOKEN`, `META_PIXEL_ID`, `META_CAPI_TOKEN` are configured. |
-| `POST /api/admin/upload/partner` | Body: the partner's CSV (`text/csv`). `importPartner` → upsert `outcomes`, keeping the furthest stage per `sub_id`. A `sub_id` reaching `disbursed` for the first time enqueues a CAPI `Disbursed` (`event_id = Disbursed.<sub_id>`, value = payout). Returns `{ rows, skipped, columns, matched, unmatched, queued }`. Re-uploading the same file changes nothing. |
+| `POST /api/admin/upload/partner` | Body: the partner's CSV (`text/csv`). `importPartner` → upsert `outcomes`, keeping the furthest stage per `sub_id`. A `sub_id` reaching `disbursed` for the first time enqueues a CAPI `Disbursed` (`event_id = disbursedEventId(sub_id)`: `Disbursed.` + 24 hex of a SHA-256 of the sub_id, stable across re-uploads and never the sub_id itself; value = payout). Returns `{ rows, skipped, columns, matched, unmatched, queued }`. Re-uploading the same file changes nothing. |
 | `POST /api/admin/upload/spend` | Body: the Meta Ads Manager CSV. `importSpend` → **replaces** the `spend` table (the owner uploads month-to-date each week). Returns `{ rows, skipped, columns }`. |
 | `POST /api/admin/preview` | Body `{ kind: "partner" | "spend", csv }` → the import result without writing anything. |
 | `GET /api/admin/rules` | `{ active: RuleSet, history: [{ version, createdAt, active, note }], proposal: RefitResult | null }` |

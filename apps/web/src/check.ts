@@ -31,7 +31,7 @@ const t = () => COPY[lang];
 
 /** PageView and BridgeStart: the pixel and the server get the same event id, so Meta counts it once. */
 function event(name: "PageView" | "BridgeStart", extra: Record<string, unknown> = {}) {
-  const eventId = newEventId(name, sid);
+  const eventId = newEventId(name);
   pixelEvent(name, eventId);
   void sendEvent(cfg, { sid, name, eventId, url: location.href.split("#")[0], fbp: cookie("_fbp"), ...extra });
 }
@@ -81,7 +81,7 @@ function result(): string {
   const s = assess(ans, rules);
   if (!resultSent) {
     resultSent = true;
-    const eventId = newEventId("Qualified", sid);
+    const eventId = newEventId("Qualified");
     if (s.qualified) pixelEvent("Lead", eventId);
     void sendEvent(cfg, { sid, name: "Result", eventId, url: location.href.split("#")[0], fbp: cookie("_fbp"), answers: ans });
   }
@@ -139,7 +139,7 @@ app.addEventListener("click", (e) => {
   if (act === "restart") { for (const k of Object.keys(a)) delete (a as Record<string, unknown>)[k]; resultSent = false; return go(0); }
   if (act === "out") {
     e.preventDefault();
-    const eid = newEventId("OutboundClick", sid);
+    const eid = newEventId("OutboundClick");
     pixelEvent("PartnerHandoff", eid);
     const href = cfg.demo ? outHref() : `${outHref()}&eid=${encodeURIComponent(eid)}`;
     if (cfg.demo) demoEvents.push({ at: Date.now(), body: { sid, name: "OutboundClick", eventId: eid, via: "/go/out" } }), window.dispatchEvent(new CustomEvent("demo-event"));

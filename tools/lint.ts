@@ -35,7 +35,11 @@ for (const f of files) {
 }
 
 // 2. claims and the partner's name where customers look
-const customerFacing = files.filter((f) => /^apps\/web\/[^/]+\.html$/.test(f) || /^apps\/web\/src\//.test(f) || /^ads\/.+\.(json|md|html|js)$/.test(f));
+// Words a customer reads: the public pages and their scripts, and the ads. Stylesheets carry no claims ("100%" is a
+// width there), the dashboard is behind the admin token, and ads.json is walked field by field below so its
+// guardrail notes (which name the banned words on purpose) are skipped.
+const INTERNAL = /^apps\/web\/(admin\.html|src\/(admin|chart|md)\.ts)$/;
+const customerFacing = files.filter((f) => !INTERNAL.test(f) && (/^apps\/web\/[^/]+\.html$/.test(f) || /^apps\/web\/src\/.+\.ts$/.test(f) || /^ads\/.+\.(md|html|js|mjs)$/.test(f)));
 for (const f of customerFacing) {
   if (/^ads\/(README|BRIEF|PIPELINE)\.md$/.test(f)) continue; // internal notes about the rules themselves
   const text = readFileSync(f, "utf8");

@@ -4,6 +4,6 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "dev": "npx wrangler@4.50.0 dev"
+    "dev": "npx wrangler@4.163.0 dev"
   }
 }

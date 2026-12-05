@@ -5,7 +5,7 @@ const ALPHABET = "0123456789abcdefghijkmnpqrstuvwxyz"; // no l, o: read aloud or
 
 function randomBytes(n: number): Uint8Array {
   const b = new Uint8Array(n);
-  globalThis.crypto.getRandomValues(b);
+  crypto.getRandomValues(b);
   return b;
 }
 
@@ -18,7 +18,8 @@ export function randomId(len = 10): string {
 
 /** pc_ + 10 characters: about 2^51 values, enough that two clicks never share one. */
 export const newSubId = () => `pc_${randomId(10)}`;
-export const newEventId = (name: string, subId: string) => `${name}.${subId}.${randomId(6)}`;
+/** An event id shared by the browser pixel and the server's CAPI call. It carries no sub_id: Meta never sees one. */
+export const newEventId = (name: string) => `${name}.${randomId(14)}`;
 export const isSubId = (s: unknown): boolean => typeof s === "string" && /^pc_[0-9a-z]{10}$/.test(s);
 
 /** A stable 0..1 number for a sub_id, so the split assigns the same arm on every request. */
@@ -29,6 +30,12 @@ export function unitHash(s: string): number {
 }
 
 export async function sha256Hex(s: string): Promise<string> {
-  const d = await globalThis.crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+  const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
   return [...new Uint8Array(d)].map((x) => x.toString(16).padStart(2, "0")).join("");
+}
+
+/** A disbursal's CAPI event id: the same for the same sub_id on every upload (so Meta de-duplicates a re-send),
+ *  without carrying the sub_id itself. */
+export async function disbursedEventId(subId: string): Promise<string> {
+  return `Disbursed.${(await sha256Hex(`disbursed:${subId}`)).slice(0, 24)}`;
 }
